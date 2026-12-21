@@ -27,9 +27,12 @@ Each major and minor release of Namazu Elements has a corresponding `example/<ve
 
 | Branch | Elements version |
 |---|---|
-| `example/3.7` | 3.7.x (upcoming) |
+| `main` | 3.9.x |
+| `example/3.9` | 3.9.x |
+| `example/3.8` | 3.8.x |
+| `example/3.7` | 3.7.x |
 | `example/3.6` | 3.6.x |
-| `example/3.5` | 3.5.x and earlier (see `main`) |
+| `example/3.5` | 3.5.x and earlier |
 
 Going forward, every major and minor release will be kept in its own branch so that you can always check out the branch matching your deployed version of Elements and have a known-good reference project to build from.
 
@@ -45,7 +48,7 @@ Run the following command to generate a new project interactively:
 mvn archetype:generate \
   -DarchetypeGroupId=dev.getelements.elements \
   -DarchetypeArtifactId=sdk-standard-element \
-  -DarchetypeVersion=3.7.0-SNAPSHOT
+  -DarchetypeVersion=3.9.2
 ```
 
 Maven will prompt you for the standard coordinates (`groupId`, `artifactId`, `version`, `package`) plus one additional parameter specific to this archetype:
@@ -56,7 +59,7 @@ Maven will prompt you for the standard coordinates (`groupId`, `artifactId`, `ve
 | `artifactId` | The Maven artifact ID for your Element (e.g. `my-element`) |
 | `version` | Your project version (e.g. `1.0-SNAPSHOT`) |
 | `package` | The root Java package for generated source files |
-| `elementsVersion` | The Namazu Elements version to target (e.g. `3.7.0-SNAPSHOT`) |
+| `elementsVersion` | The Namazu Elements version to target (e.g. `3.9.2`) |
 
 To generate non-interactively, supply all parameters on the command line:
 
@@ -64,12 +67,12 @@ To generate non-interactively, supply all parameters on the command line:
 mvn archetype:generate \
   -DarchetypeGroupId=dev.getelements.elements \
   -DarchetypeArtifactId=sdk-standard-element \
-  -DarchetypeVersion=3.7.0-SNAPSHOT \
+  -DarchetypeVersion=3.9.2 \
   -DgroupId=com.mystudio.mygame \
   -DartifactId=my-element \
   -Dversion=1.0-SNAPSHOT \
   -Dpackage=com.mystudio.mygame \
-  -DelementsVersion=3.7.0-SNAPSHOT \
+  -DelementsVersion=3.9.2 \
   -DinteractiveMode=false
 ```
 
@@ -82,6 +85,8 @@ The generated project is a ready-to-build starting point. From there, refer to t
 Elements (as well as this Element) uses [Maven](https://maven.apache.org/) to manage its dependencies. Refer to the pom.xml in the root of the project to see how the dependencies are structured.
 
 ### Requirements
+
+Elements artifacts are served from [maven.namazustudios.com](https://maven.namazustudios.com/) (not Maven Central). The root `pom.xml` already declares it as the `namazu` repository, so `mvn install` resolves everything without extra configuration.
 
 This Element requires:
  * [Maven](https://maven.apache.org/) 3+
